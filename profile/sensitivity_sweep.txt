@@ -1,0 +1,24 @@
+=== Temel agirlik ===
+A=3.85  B=4.05
+
+=== Tek olcut taramasi (digerleri orantili olceklenir) ===
+Olcut                   | Base | B'nin kazanmaya basladigi agirlik
+Hizlanma                | %25  | B, w > ~%19.7 iken kazanir
+Iletisim                | %15  | karari tek basina degistirmez
+Alan                    | %15  | B, w < ~%22.8 iken kazanir
+Enerji                  | %10  | karari tek basina degistirmez
+Yazilim/esneklik        | %10  | B, w < ~%25.0 iken kazanir
+Tasarim/dogrulama       | %10  | B, w < ~%25.0 iken kazanir
+Gerceklestirilebilirlik | %15  | B, w < ~%29.2 iken kazanir
+
+=== Hizlanma x Alan agirligi (digerleri orantili) ===
+Hizlanma\Alan | %5   %15  %25  %35 
+%10           | A    A    A    A
+%20           | B    B    A    A
+%25           | B    B    B    A
+%30           | B    B    B    B
+%40           | B    B    B    B
+
+=== Yol A'ya paketli komut (K3, ~2.88x) eklenirse: hizlanma puani 2 -> 3 ===
+Base: A=4.10  B=4.05
+B'nin kazanmaya basladigi hizlanma agirligi: ~%26.9
