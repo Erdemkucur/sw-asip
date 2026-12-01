@@ -1,0 +1,41 @@
+digraph YolB_BlockDiagram {
+    rankdir=LR;
+    fontname="Helvetica";
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9];
+
+    subgraph cluster_cpu {
+        label="İşlemci Tarafı (Yazılım)";
+        style="dashed,rounded";
+        color="#4A6FA5";
+        bgcolor="#F4F7FB";
+
+        cpu [label="CV32E40X Çekirdeği\n(RV32IM+Zbb)\nDosya G/Ç + MMIO Sürücü", fillcolor="#D6E4F0"];
+    }
+
+    apb [label="APB Veri Yolu\n(32-bit MMIO)\nPADDR, PWDATA, PRDATA\nPSEL, PENABLE, PREADY", shape=box, fillcolor="#FFF3CD"];
+
+    subgraph cluster_acc {
+        label="apb_sw Hızlandırıcı (Donanım - Yol B)";
+        style="solid,rounded";
+        color="#2E7D32";
+        bgcolor="#F1F8E9";
+
+        regs [label="Yazmaç Haritası (MMIO)\nCTRL (START), STATUS (BUSY/DONE)\nLEN_Q, LEN_T, RESULT", fillcolor="#C8E6C9"];
+        fsm [label="Denetim Birimi (FSM)\nSıra & Adres Üretici", fillcolor="#DCEDC8"];
+        bufs [label="Yerel Tamponlar (~1,2 KB)\nQBUF (256 B), TBUF (256 B)\nH / E Satır Tamponları (10-bit)", fillcolor="#E8F5E9"];
+        pe [label="İşlem Birimleri (PE)\nP = 1 veya P = 4 PE\n10-bit İşaretli SW Hücresi\n(max, +2/-4, -6/-2)", fillcolor="#A5D6A7"];
+
+        regs -> fsm [label="START, LEN_Q/T"];
+        regs -> bufs [label="4 baz/sözcük\nyükleme"];
+        fsm -> bufs [label="okuma/yazma\nadresi"];
+        fsm -> pe [label="denetim"];
+        bufs -> pe [label="q[i], t[j],\nH_up, E_eski"];
+        pe -> bufs [label="yeni H, E"];
+        pe -> regs [label="best (RESULT)\nDONE"];
+    }
+
+    cpu -> apb [dir=both, label="load/store\n(~324 B/çift)"];
+    apb -> regs [dir=both, label="APB el sıkışma"];
+    regs -> cpu [style=dashed, label="irq (DONE) / yoklama"];
+}
