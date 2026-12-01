@@ -1,0 +1,17 @@
+=== KARAR MATRİSİ (Temel Ağırlıklar) ===
+- Beklenen hızlanma (Amdahl, iletişim dahil) | %25 | A:2 | B:5
+- İletişim / veri hareketi payı              | %15 | A:5 | B:5
+- Ek alan                                    | %15 | A:5 | B:3
+- Enerji / güç (tahmin)                      | %10 | A:3 | B:4
+- Yazılım değişikliği ve esneklik            | %10 | A:4 | B:3
+- Tasarım ve doğrulama zorluğu               | %10 | A:4 | B:3
+- Gerçekleştirilebilirlik (araç, zaman, risk) | %15 | A:5 | B:4
+==> Ağırlıklı Toplam: Yol A = 3.85 / 5.00 | Yol B = 4.05 / 5.00
+
+=== DUYARLILIK ANALİZİ ===
+- Alan & Basitlik Odaklı (Alan %30, Zorluk %20, Hızlanma %10)
+  Yol A = 4.30 | Yol B = 3.60 -> Kazanan: Yol A
+- Performans Odaklı (Hızlanma %40, İletişim %20)
+  Yol A = 3.50 | Yol B = 4.40 -> Kazanan: Yol B
+- Eşit Ağırlıklı (Tüm ölçütler eşit)
+  Yol A = 4.00 | Yol B = 3.86 -> Kazanan: Yol A

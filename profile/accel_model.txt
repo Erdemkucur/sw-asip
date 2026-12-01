@@ -1,0 +1,20 @@
+=== Tipik İş Boyutu (m=150, n=170 -> 25.500 hücre) ===
+Taban (RV32IM+Zbb): 663,000 çevrim
+Yol A (Özel komut): 459,000 çevrim | s=1.44x | Amdahl S=1.44x
+
+Yol B (APB, P=1 PE):
+  T_kurulum=15, T_aktarim=243, T_hesap=25,500 -> T_toplam=25,758 çevrim
+  İletişim payı: %1.00 | Tabana göre s=25.74x | Amdahl S=24.61x
+
+Yol B (APB, P=4 PE):
+  T_kurulum=15, T_aktarim=243, T_hesap=6,463 -> T_toplam=6,721 çevrim
+  İletişim payı: %3.84 | Tabana göre s=98.65x | Amdahl S=83.53x
+
+Yol B (APB, P=8 PE):
+  T_kurulum=15, T_aktarim=243, T_hesap=3,237 -> T_toplam=3,495 çevrim
+  İletişim payı: %7.38 | Tabana göre s=189.70x | Amdahl S=140.55x
+
+=== Başa Baş Noktası (n*, m=n varsayımıyla) ===
+Yol B (P=1 PE) vs Yol A başa baş noktası: n* = 2 baz (tipik n=170 >> n*)
+Yol B (P=4 PE) vs Yol A başa baş noktası: n* = 2 baz (tipik n=170 >> n*)
+Yol B (P=8 PE) vs Yol A başa baş noktası: n* = 2 baz (tipik n=170 >> n*)

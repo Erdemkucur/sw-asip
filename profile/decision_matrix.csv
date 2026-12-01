@@ -1,0 +1,9 @@
+Olcut,Agirlik_%,Yol_A_Puan,Yol_B_Puan,Dayanak
+"Beklenen hızlanma (Amdahl, iletişim dahil)",25,2,5,Yol A: 1.44x (objdump) vs Yol B: 24.6x-83.5x (model)
+İletişim / veri hareketi payı,15,5,5,Yol A: %0; Yol B: %1.0-%3.8 (n*=2 << 170)
+Ek alan,15,5,3,Yol A: ~500 GE; Yol B: ~1.2 KB yerel tampon + PE
+Enerji / güç (tahmin),10,3,4,Yol B'de komut getirme/çözme ek yükü kalkar
+Yazılım değişikliği ve esneklik,10,4,3,Yol A: .insn; Yol B: MMIO sürücü (parametre yazmaçla esnek)
+Tasarım ve doğrulama zorluğu,10,4,3,Yol A: birleşimsel; Yol B: FSM + APB + tampon
+"Gerçekleştirilebilirlik (araç, zaman, risk)",15,5,4,Yol B için dersin apb_dotacc şablonu mevcut
+AGIRLIKLI TOPLAM,100,3.85,4.05,Secilen: Yol B

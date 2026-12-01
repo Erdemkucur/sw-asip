@@ -1,0 +1,38 @@
+
+profile/rv_kernel_custom.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <sw_row_custom>:
+   0:	06b05263          	blez	a1,64 <.L1>
+   4:	00468693          	addi	a3,a3,4
+   8:	00470713          	addi	a4,a4,4
+   c:	00100e13          	li	t3,1
+  10:	ffa00f13          	li	t5,-6
+  14:	00000813          	li	a6,0
+  18:	00000e93          	li	t4,0
+
+0000001c <.L3>:
+  1c:	01c508b3          	add	a7,a0,t3
+  20:	fff8c883          	lbu	a7,-1(a7)
+  24:	0116088b          	.insn	4, 0x0116088b
+  28:	01d888b3          	add	a7,a7,t4
+  2c:	00072303          	lw	t1,0(a4)
+  30:	0006ae83          	lw	t4,0(a3)
+  34:	006e930b          	.insn	4, 0x006e930b
+  38:	01e81f0b          	.insn	4, 0x01e81f0b
+  3c:	0a6f6833          	max	a6,t5,t1
+  40:	0a086833          	max	a6,a6,zero
+  44:	00672023          	sw	t1,0(a4)
+  48:	0b186833          	max	a6,a6,a7
+  4c:	0106a023          	sw	a6,0(a3)
+  50:	001e0e13          	addi	t3,t3,1
+  54:	0b07e7b3          	max	a5,a5,a6
+  58:	00468693          	addi	a3,a3,4
+  5c:	00470713          	addi	a4,a4,4
+  60:	fbc5dee3          	bge	a1,t3,1c <.L3>
+
+00000064 <.L1>:
+  64:	00078513          	mv	a0,a5
+  68:	00008067          	ret
